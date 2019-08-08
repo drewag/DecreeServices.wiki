@@ -71,3 +71,13 @@ Pre-sign the url for deleting an object
 ```swift
 let url = try AWS.S3.DeleteObject(name: "some-object.txt").presignURL()
 ```
+
+Mocking
+===========
+
+There is an extra expectation available for presigned URLs.
+
+```swift
+let mock = AWS.S3.shared.startMocking()
+mock.expectPresigning(AWS.S3.GetObject(name: "test.txt"), returning: URL(string: "http://example.com")!)
+```
